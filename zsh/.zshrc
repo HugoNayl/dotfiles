@@ -148,8 +148,24 @@ gclean() {
     xargs git branch -d
 }
 
+# pyenv
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init --path)"
+eval "$(pyenv init -)"
+
+# npm
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
 # Others
 eval "$(starship init zsh)"
-export PATH="$PATH:/opt/nvim-linux-arm64/bin"
+export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 export PATH="/usr/local/go/bin:$PATH"
-
+export PATH='/home/hnayl/.duckdb/cli/latest':$PATH
+export FIREFOX_BIN=/usr/bin/firefox-esr
+export PATH=/opt/apache-maven-3.9.14/bin:$PATH
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
+export PATH=$PATH:/usr/local/go/bin
+export PATH="$PATH:$(go env GOPATH)/bin"

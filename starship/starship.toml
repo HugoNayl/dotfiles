@@ -4,7 +4,7 @@ command_timeout = 1000
 
 add_newline = true
 
-format = "$directory$fill $git_branch$git_status$line_break$character"
+format = "$directory$fill $git_branch$git_status $python$line_break$character"
 
 [git_branch]
 symbol = " "
@@ -53,3 +53,9 @@ surface0 = "#313244"
 base = "#1e1e2e"
 mantle = "#181825"
 crust = "#11111b"
+
+[python]
+disabled = false
+format = "[( $virtualenv )]($style)"
+python_binary = ["python3", "python"]
+style = "green"

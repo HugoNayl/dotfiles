@@ -23,6 +23,23 @@ vim.keymap.set('n', '<C-k>', '<C-w>k')
 -- Telescope
 vim.keymap.set('n', '<leader>ff', '<cmd>Telescope find_files<cr>', { desc = 'Find files' })
 vim.keymap.set('n', '<leader>fg', '<cmd>Telescope live_grep<cr>', { desc = 'Live grep' })
+vim.api.nvim_set_keymap('n', 'gr', '<cmd>Telescope lsp_references<CR>', { noremap=true, silent=true })
+vim.keymap.set("n", "gd", function()
+    require("telescope.builtin").lsp_definitions()
+end, { desc = "Go to definition" })
+
+-- Configure OSC52 as the system clipboard provider
+vim.g.clipboard = {
+  name = "OSC52",
+  copy = {
+    ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+  },
+  paste = {
+    ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+  },
+}
 
 -- Neotree
 vim.keymap.set('n', '<leader>e', function()
