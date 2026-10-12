@@ -160,12 +160,8 @@ export NVM_DIR="$HOME/.nvm"
 
 # Others
 eval "$(starship init zsh)"
-export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
-export PATH="/usr/local/go/bin:$PATH"
-export PATH='/home/hnayl/.duckdb/cli/latest':$PATH
-export FIREFOX_BIN=/usr/bin/firefox-esr
-export PATH=/opt/apache-maven-3.9.14/bin:$PATH
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-export PATH="$JAVA_HOME/bin:$PATH"
-export PATH=$PATH:/usr/local/go/bin
-export PATH="$PATH:$(go env GOPATH)/bin"
+export PATH="/opt/nvim/bin:$PATH"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="$HOME/.local/bin:$PATH"
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"

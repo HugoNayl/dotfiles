@@ -94,7 +94,9 @@ require('lazy').setup({
     opts = {
       ensure_installed = {
         'lua_ls',
-        'basedpyright',
+        'ts_ls',
+        'jdtls',
+        'rust_analyzer',
       },
     },
   },
@@ -113,19 +115,6 @@ require('lazy').setup({
         Lua = {
           diagnostics = {
             globals = { 'vim' },
-          },
-        },
-      },
-    })
-
-    vim.lsp.config('basedpyright', {
-      capabilities = capabilities,
-      settings = {
-        basedpyright = {
-          analysis = {
-            typeCheckingMode = 'basic',
-            reportUnknownArgumentType = 'warning',
-            reportCallIssue = 'warning',
           },
         },
       },
@@ -158,7 +147,6 @@ require('lazy').setup({
 
     vim.lsp.enable('ts_ls')
     vim.lsp.enable('lua_ls')
-    vim.lsp.enable('basedpyright')
     vim.lsp.enable('jdtls')
     vim.lsp.enable('rust_analyzer')
   end,
@@ -201,15 +189,10 @@ require('lazy').setup({
         changedelete = { text = '│' },
         untracked = { text = '│' },
       },
-
       signcolumn = true,
       numhl = false,
       linehl = false,
       word_diff = false,
-      watch_gitdir = {
-        interval = 1000,
-        follow_files = true,
-      },
     },
   },
   {
