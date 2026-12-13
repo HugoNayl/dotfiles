@@ -170,7 +170,7 @@ if ! command -v starship >/dev/null 2>&1; then
 
   TMP_INSTALLER="$(mktemp)"
   curl -fsSL https://starship.rs/install.sh -o "$TMP_INSTALLER"
-  sh "$TMP_INSTALLER" -y
+  env -u PLATFORM sh "$TMP_INSTALLER" -y
   rm -f "$TMP_INSTALLER"
 fi
 
